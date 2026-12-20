@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="local.css">
+  <script src="local.js" defer></script>
+  <title>轻记 · 本地记录本</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="轻记首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span><strong>轻记</strong><small>QINGJI NOTEBOOK</small></span>
+      </a>
+      <p class="side-caption">把生活放轻一点。</p>
+      <nav id="nav" aria-label="记录分类"></nav>
+      <div class="side-bottom"><span class="privacy-dot"></span>记录仅保存在此设备</div>
+    </aside>
+
+    <main>
+      <header class="mobile-header">
+        <a class="mobile-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i></span><strong>轻记</strong>
+        </a>
+        <span class="local-badge"><i></i>本地空间</span>
+      </header>
+
+      <section class="hero">
+        <div id="date" class="date"></div>
+        <h1 id="heading">今天，慢慢来。</h1>
+        <p id="hero-copy">不用一下子做完，一件一件就好。</p>
+      </section>
+
+      <section class="quick-card" aria-label="快速添加待办">
+        <label for="quick-title">现在想记下什么？</label>
+        <div class="quick-row">
+          <input id="quick-title" maxlength="200" autocomplete="off" placeholder="输入一件待办小事…">
+          <button id="quick-add" type="button" aria-label="快速保存待办">添加</button>
+        </div>
+        <span class="quick-hint">按回车即可保存为今天的待办</span>
+      </section>
+
+      <section class="summary" aria-label="记录概览">
+        <button type="button" class="summary-card task-summary" data-jump="tasks">
+          <span class="summary-icon" aria-hidden="true"></span>
+          <span><strong id="task-count">00</strong><small>件待办</small></span><em>慢慢完成</em>
+        </button>
+        <button type="button" class="summary-card note-summary" data-jump="notes">
+          <span class="summary-icon" aria-hidden="true"></span>
+          <span><strong id="note-count">00</strong><small>篇备忘</small></span><em>收好念头</em>
+        </button>
+      </section>
+
+      <section class="control-row">
+        <label class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="search" aria-label="搜索记录" placeholder="搜索标题、内容或标签"></label>
+        <button class="new-button" id="new" type="button"><span>＋</span>详细新建</button>
+      </section>
+
+      <details class="utility-panel">
+        <summary>数据与应用设置</summary>
+        <div class="utility-grid">
+          <button id="install" type="button" hidden>已安装为应用<small>当前为安卓 APP</small></button>
+          <button id="export" type="button">导出备份<small>保存全部本地记录</small></button>
+          <button id="import" type="button">导入备份<small>合并 JSON 记录</small></button>
+          <button id="old" type="button" hidden>旧云端备份<small>仅下载，不自动导入</small></button>
+        </div>
+      </details>
+      <input type="file" id="file" accept="application/json,.json" hidden>
+      <p id="status" class="status" role="status"></p>
+
+      <section class="list-section">
+        <div class="list-head">
+          <div><span>MY LIST</span><h2 id="list-title">今日清单</h2></div>
+          <p id="list-info">含逾期与未定日期事项</p>
+        </div>
+        <section class="records" id="records"></section>
+      </section>
+
+      <footer><span class="footer-leaf" aria-hidden="true"></span>少一点挂念，多一点自在。</footer>
+    </main>
+  </div>
+
+  <dialog id="editor">
+    <section class="modal">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <div><span>NEW PAGE</span><h2>记下一件小事</h2></div>
+        <button id="close" type="button" aria-label="关闭">×</button>
+      </div>
+      <form id="form">
+        <div class="kind-switch"><button type="button" id="kind-task">待办事项</button><button type="button" id="kind-note">备忘录</button></div>
+        <label>标题<input name="title" required maxlength="200" placeholder="有什么想记下的？"></label>
+        <label>详细内容<textarea name="body" rows="5" maxlength="20000" placeholder="补充一点细节…"></textarea></label>
+        <div class="form-row"><label>截止日期<input type="date" name="due"></label><label>标签<input name="tags" maxlength="300" placeholder="工作、生活…"></label></div>
+        <label class="check-label"><input type="checkbox" name="important">标为重要 / 置顶</label>
+        <p id="form-error" class="error" hidden role="alert"></p>
+        <div class="modal-actions"><button type="button" id="delete" class="delete">删除记录</button><button class="save-button" type="submit">保存记录</button></div>
+      </form>
+    </section>
+  </dialog>
+</body>
+</html>
